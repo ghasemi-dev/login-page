@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <!-- ==========================================================
+            © ۱۴۰۳ - GhasemiDev (ghasemidev.ir)
+            آخرین بروزرسانی: ۱۴۰۵
+            مخزن: https://github.com/ghasemi-dev/login-page
+            استفاده با ذکر منبع مجاز است.
+            ========================================================== -->
+
+        <title>ورود به شبکه | GhasemiDev</title>
+
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+
+            body {
+                background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+            }
+
+            .login-card {
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                border-radius: 32px;
+                padding: 40px 35px;
+                max-width: 420px;
+                width: 100%;
+                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+                transition: 0.3s;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                position: relative;
+            }
+
+            .login-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+            }
+
+            .wifi-icon {
+                text-align: center;
+                margin-bottom: 20px;
+            }
+            .wifi-icon svg {
+                width: 70px;
+                height: 70px;
+                filter: drop-shadow(0 8px 12px rgba(0,0,0,0.2));
+            }
+
+            h2 {
+                text-align: center;
+                color: #1a2a3a;
+                font-weight: 700;
+                font-size: 26px;
+                margin-bottom: 8px;
+            }
+
+            .subtitle {
+                text-align: center;
+                color: #5a6b7a;
+                font-size: 14px;
+                margin-bottom: 30px;
+                border-bottom: 2px solid #e0e7ef;
+                padding-bottom: 18px;
+            }
+
+            .form-group {
+                margin-bottom: 22px;
+            }
+
+            .form-group label {
+                display: block;
+                font-weight: 600;
+                color: #1a2a3a;
+                margin-bottom: 6px;
+                font-size: 14px;
+            }
+
+            .input-wrapper {
+                position: relative;
+            }
+
+            .input-wrapper svg {
+                position: absolute;
+                right: 14px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 20px;
+                height: 20px;
+                fill: #7a8a9a;
+            }
+
+            .form-group input {
+                width: 100%;
+                padding: 14px 50px 14px 20px;
+                border: 2px solid #dce4ec;
+                border-radius: 16px;
+                font-size: 15px;
+                background: #f8faff;
+                transition: 0.25s;
+                outline: none;
+                color: #1a2a3a;
+            }
+
+            .form-group input:focus {
+                border-color: #2c5364;
+                background: #ffffff;
+                box-shadow: 0 0 0 4px rgba(44, 83, 100, 0.15);
+            }
+
+            .form-group input::placeholder {
+                color: #a0b0c0;
+            }
+
+            .btn-login {
+                width: 100%;
+                padding: 15px;
+                background: linear-gradient(135deg, #203a43, #2c5364);
+                color: white;
+                border: none;
+                border-radius: 50px;
+                font-size: 18px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: 0.3s;
+                margin-top: 8px;
+                letter-spacing: 1px;
+                box-shadow: 0 8px 20px rgba(44, 83, 100, 0.3);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .btn-login:hover:not(:disabled) {
+                transform: scale(1.02);
+                box-shadow: 0 12px 28px rgba(44, 83, 100, 0.5);
+                background: linear-gradient(135deg, #1a2a3a, #203a43);
+            }
+
+            .btn-login:active:not(:disabled) {
+                transform: scale(0.98);
+            }
+
+            .btn-login:disabled {
+                opacity: 0.7;
+                cursor: not-allowed;
+                transform: none;
+            }
+
+            .spinner {
+                display: none;
+                width: 20px;
+                height: 20px;
+                border: 3px solid rgba(255, 255, 255, 0.3);
+                border-top: 3px solid #fff;
+                border-radius: 50%;
+                animation: spin 0.8s linear infinite;
+            }
+
+            .btn-login.loading .spinner {
+                display: inline-block;
+            }
+            .btn-login.loading .btn-text {
+                display: none;
+            }
+
+            @keyframes spin {
+                to { transform: rotate(360deg); }
+            }
+
+            .error-msg {
+                background: #fee2e2;
+                color: #b91c1c;
+                padding: 12px 16px;
+                border-radius: 14px;
+                font-size: 14px;
+                margin-top: 15px;
+                display: none;
+                align-items: center;
+                gap: 8px;
+                border-right: 4px solid #b91c1c;
+                transition: 0.2s;
+            }
+
+            .error-msg.show {
+                display: flex;
+            }
+
+            .footer {
+                text-align: center;
+                margin-top: 25px;
+                font-size: 12px;
+                color: #7a8a9a;
+                border-top: 1px solid #eef3f8;
+                padding-top: 18px;
+            }
+
+            .footer a {
+                color: #2c5364;
+                text-decoration: none;
+                font-weight: 500;
+            }
+            .footer a:hover {
+                text-decoration: underline;
+            }
+
+            .footer .credit svg {
+                width: 14px;
+                height: 14px;
+                fill: #2c5364;
+                vertical-align: middle;
+                margin-left: 4px;
+            }
+
+            @media (max-width: 480px) {
+                .login-card {
+                    padding: 30px 20px;
+                }
+                h2 {
+                    font-size: 22px;
+                }
+                .form-group input {
+                    padding: 12px 45px 12px 16px;
+                    font-size: 14px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+
+        <div class="login-card">
+            <div class="wifi-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#2c5364" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                    <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                    <path d="M8.53 16.11a6 6 0 0 1 6.94 0" />
+                    <circle cx="12" cy="20" r="1.5" fill="#2c5364" stroke="none" />
+                </svg>
+            </div>
+
+            <h2>خوش آمدید</h2>
+            <div class="subtitle">برای دسترسی به اینترنت وارد شوید</div>
+
+            <form id="loginForm" method="POST">
+                <input type="hidden" name="csrf_token" id="csrfToken" />
+
+                <div class="form-group">
+                    <label for="username">نام کاربری</label>
+                    <div class="input-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        <input type="text" id="username" name="username" placeholder="نام کاربری" required autofocus autocomplete="username" minlength="3">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">رمز عبور</label>
+                    <div class="input-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                        <input type="password" id="password" name="password" placeholder="رمز عبور" required autocomplete="current-password" minlength="6">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login" id="loginBtn">
+                    <span class="spinner"></span>
+                    <span class="btn-text">ورود</span>
+                </button>
+
+                <div id="errorBox" class="error-msg">
+                    <span id="errorText">خطا در ورود</span>
+                </div>
+            </form>
+
+            <div class="footer">
+                <span class="credit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 8v8M8 12h8" />
+                    </svg>
+                    <a href="https://ghasemidev.ir" target="_blank">GhasemiDev</a>
+                </span>
+                &nbsp;|&nbsp;
+                <a href="https://github.com/ghasemi-dev" target="_blank">GitHub</a>
+                &nbsp;|&nbsp;
+                <a href="README.md">راهنما</a>
+            </div>
+
+            <script>
+                (function() {
+                    'use strict';
+
+                    // تولید CSRF Token
+                    function generateToken() {
+                        const arr = new Uint8Array(32);
+                        crypto.getRandomValues(arr);
+                        return Array.from(arr, byte => byte.toString(16).padStart(2, '0')).join('');
+                    }
+                    document.getElementById('csrfToken').value = generateToken();
+
+                    // نظارت بر کپی‌رایت (فقط هشدار در کنسول)
+                    const credit = document.querySelector('.footer .credit');
+                    if (credit) {
+                        const observer = new MutationObserver(function(mutations) {
+                            for (let m of mutations) {
+                                if (m.type === 'childList' || m.type === 'characterData') {
+                                    if (!credit.textContent.includes('GhasemiDev')) {
+                                        console.warn('© GhasemiDev – ذکر منبع الزامی است.');
+                                    }
+                                }
+                            }
+                        });
+                        observer.observe(credit, { childList: true, characterData: true, subtree: true });
+                    }
+
+                    // متغیرهای فرم
+                    const form = document.getElementById('loginForm');
+                    const btn = document.getElementById('loginBtn');
+                    const errorBox = document.getElementById('errorBox');
+                    const errorText = document.getElementById('errorText');
+
+                    // افزودن پارامتر target از URL 
+                    (function() {
+                        const params = new URLSearchParams(window.location.search);
+                        const target = params.get('target') || params.get('dst');
+                        if (target) {
+                            const inp = document.createElement('input');
+                            inp.type = 'hidden';
+                            inp.name = 'target';
+                            inp.value = target;
+                            form.appendChild(inp);
+                        }
+                    })();
+
+                    form.addEventListener('submit', function(e) {
+                        e.preventDefault();
+
+                        const username = document.getElementById('username').value.trim();
+                        const password = document.getElementById('password').value.trim();
+
+                        if (username.length < 3) {
+                            showError('نام کاربری باید حداقل ۳ کاراکتر باشد.');
+                            return;
+                        }
+                        if (password.length < 6) {
+                            showError('رمز عبور باید حداقل ۶ کاراکتر باشد.');
+                            return;
+                        }
+
+                        btn.disabled = true;
+                        btn.classList.add('loading');
+                        errorBox.classList.remove('show');
+
+                        const formData = new FormData(form);
+
+                        fetch('/login', {
+                            method: 'POST',
+                            body: formData,
+                            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                        })
+                        .then(res => {
+                            if (!res.ok) throw new Error('پاسخ سرور نامعتبر');
+                            return res.json();
+                        })
+                        .then(data => {
+                            if (data.success) {
+                                window.location.href = data.redirect || '/dashboard';
+                            } else {
+                                showError(data.message || 'نام کاربری یا رمز عبور اشتباه است.');
+                            }
+                        })
+                        .catch(() => {
+                            showError('خطا در ارتباط با سرور. مجدداً تلاش کنید.');
+                        })
+                        .finally(() => {
+                            btn.disabled = false;
+                            btn.classList.remove('loading');
+                        });
+                    });
+
+                    function showError(msg) {
+                        errorText.textContent = msg;
+                        errorBox.classList.add('show');
+                        clearTimeout(window.errorTimeout);
+                        window.errorTimeout = setTimeout(() => {
+                            errorBox.classList.remove('show');
+                        }, 5000);
+                    }
+
+                })();
+            </script>
+        </div>
+    </body>
+</html>
